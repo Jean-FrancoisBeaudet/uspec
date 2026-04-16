@@ -1,0 +1,22 @@
+{
+  "name": "uspec",
+  "version": "1.0.0",
+  "description": "uspec CLI",
+  "bin": {
+    "uspec": "./bin/uspec.js"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=18.3.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "cli",
+    "uspec"
+  ],
+  "scripts": {
+    "start": "node ./bin/uspec.js"
+  }
+}

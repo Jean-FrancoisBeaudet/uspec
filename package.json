@@ -1,5 +1,5 @@
 {
-  "name": "uspec",
+  "name": "@beetlecraft/uspec",
   "version": "1.0.0",
   "description": "uspec CLI",
   "bin": {

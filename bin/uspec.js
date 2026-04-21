@@ -2,7 +2,7 @@
 const { parseArgs } = require('node:util');
 const pkg = require('../package.json');
 
-const { values } = parseArgs({
+const { values, positionals } = parseArgs({
   options: {
     version: { type: 'boolean', short: 'v' },
     help: { type: 'boolean', short: 'h' }
@@ -17,7 +17,14 @@ if (values.version) {
 }
 
 if (values.help) {
-  console.log('Usage: uspec <command> [--flag]\n\nFlags:\n  --version, -v   Print version\n  --help, -h      Show help');
+  console.log('Usage: uspec <command> [--flag]\n\nCommands:\n  init            Install the software-analyst-expert skill and the\n                  /uspec-init, /uspec-feature-prepare, /uspec-feature-apply,\n                  /uspec-use, and /uspec-fetch slash commands. Does not create\n                  .uspec/ \u2014 /uspec-init (or /uspec-use) does that.\n\nFlags:\n  --version, -v   Print version\n  --help, -h      Show help');
+  process.exit(0);
+}
+
+const command = positionals[0];
+
+if (command === 'init') {
+  require('./commands/init').run();
   process.exit(0);
 }
 
